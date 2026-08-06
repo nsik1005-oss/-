@@ -1,0 +1,106 @@
+id: busan-cafe-global
+title: "A small Busan cafe, shot like a global brand campaign"
+
+lookbook: >-
+  premium lifestyle campaign photography, warm golden-hour light with deep shadows,
+  film emulation with soft halation on highlights, muted terracotta and sea-blue palette,
+  85mm lens compression, natural skin tones, photorealistic, no text, no logos
+
+caption:
+  hook: "부산의 작은 카페를 글로벌 브랜드 광고처럼 찍으면."
+  body: >-
+    바다, 계단, 오래된 골목. 바꾼 건 조명과 앵글, 그리고 편집 리듬뿐입니다.
+    같은 두 사람이 처음부터 끝까지 등장합니다.
+  cta: "당신의 동네도 이렇게 찍힐 수 있습니다. 어디를 찍어볼까요?"
+hashtags:
+  - 부산
+  - 카페
+  - AI영상
+  - 브랜드필름
+  - busan
+  - cafe
+  - higgsfield
+  - 감성영상
+  - 여행영상
+  - 광고촬영
+
+music: assets/music/warm-strings.mp3
+musicVolume: 0.8
+
+shots:
+  - id: s1-establishing
+    cast: []
+    keyframe: >-
+      a weathered hillside street in Busan at golden hour, tiled rooftops stacked down toward
+      the sea, a small corner cafe with a single warm-lit window,
+      laundry lines and power cables crossing the frame, ocean haze in the distance
+    motion: >-
+      slow aerial drift down the hillside toward the cafe, the sea glittering beyond
+    motionPreset: Drone Descend
+    duration: 5
+    model: dop-standard
+    seed: 301
+
+  - id: s2-the-pour
+    cast: []
+    keyframe: >-
+      extreme macro of a slow pour-over, dark coffee falling in a thin ribbon into a ceramic cup,
+      steam curling upward through a hard shaft of low afternoon sun,
+      worn wooden counter, everything behind falling into soft bokeh
+    motion: >-
+      the pour continues in slow motion, steam rising and twisting through the light beam, camera easing in
+    duration: 4
+    model: dop-standard
+    seed: 302
+
+  - id: s3-she-waits
+    cast: [ara]
+    keyframe: >-
+      a woman seated alone at a window counter inside the cafe, hands around a warm cup,
+      looking out toward the sea, low golden sun raking across her face through the glass,
+      dust and steam in the air, interior falling into shadow behind her
+    motion: >-
+      slow lateral dolly along the window exterior, passing the frame edge, she lifts the cup and drinks
+    motionPreset: Dolly Left
+    duration: 5
+    model: dop-standard
+    seed: 303
+
+  - id: s4-he-arrives
+    cast: [jin]
+    keyframe: >-
+      a man climbing a steep narrow staircase between old painted walls in Busan,
+      shot from above and behind, long shadows across the steps,
+      a sliver of blue sea visible at the top of the stairs, full body
+    motion: >-
+      camera tilts up and pulls back as he climbs toward the light at the top of the staircase
+    motionPreset: Crane Up
+    duration: 5
+    model: dop-standard
+    seed: 304
+
+  - id: s5-together
+    cast: [ara, jin]
+    keyframe: >-
+      the same woman and man sitting across a small outdoor cafe table on a rooftop terrace,
+      mid-conversation and laughing, the harbour and hillside houses spread out behind them,
+      golden backlight rimming both of them, two cups on the table
+    motion: >-
+      handheld camera drifts slowly around the table as they talk, the harbour moving behind them
+    motionPreset: Arc Right
+    duration: 6
+    model: dop-standard
+    seed: 305
+
+  - id: s6-closing
+    cast: []
+    keyframe: >-
+      the empty cafe terrace after they have gone, two used cups left on the table,
+      the sun now low and orange over the water, long shadows across the tiles,
+      a curtain moving slightly in the sea breeze
+    motion: >-
+      static wide hold, only the curtain and the light shifting, a slow gentle push in
+    motionPreset: Slow Zoom In
+    duration: 5
+    model: dop-standard
+    seed: 306

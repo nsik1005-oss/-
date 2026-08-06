@@ -1,0 +1,107 @@
+id: chair-future-ad
+title: "A plain chair, sold like unreleased technology"
+
+lookbook: >-
+  ultra clean product-film aesthetic, seamless infinity-white cyclorama,
+  soft enormous overhead softbox with crisp contact shadows, subtle cyan rim light,
+  8k product photography, matte and brushed-metal materials, photorealistic,
+  no text, no logos, no visible branding
+
+caption:
+  hook: "의자 하나를 아직 공개되지 않은 기술처럼 찍어봤습니다."
+  body: >-
+    부품이 공중에서 스스로 조립되고, 앉는 순간 공간이 반응합니다.
+    실제로는 그냥 평범한 의자입니다. 연출만 바꿨습니다.
+  cta: "저장해두고 다음 제품 영상 만들 때 참고하세요."
+hashtags:
+  - 제품광고
+  - AI영상
+  - 가구
+  - 인테리어
+  - productdesign
+  - higgsfield
+  - cgi
+  - 광고연출
+  - 미래적
+  - AI광고
+
+music: assets/music/minimal-pulse.mp3
+musicVolume: 0.75
+
+shots:
+  - id: s1-exploded
+    cast: []
+    keyframe: >-
+      a minimalist chair suspended mid-air in an exploded view, every component separated
+      and hovering in perfect alignment against a seamless white void,
+      soft shadows falling on the floor beneath, precise engineering-diagram spacing
+    motion: >-
+      the components rotate slowly in unison while the camera orbits, nothing touching yet
+    motionPreset: Arc Right
+    duration: 5
+    model: dop-standard
+    seed: 201
+
+  - id: s2-assembly
+    cast: []
+    keyframe: >-
+      the same chair components in the instant of self-assembly, parts rushing inward
+      with faint motion trails, one leg already locked into place,
+      cyan rim light catching the leading edges
+    motion: >-
+      the parts snap together into a finished chair in one fluid motion, camera pushing in slightly
+    duration: 5
+    model: dop-standard
+    seed: 202
+
+  - id: s3-materials
+    cast: []
+    keyframe: >-
+      extreme macro across the chair's surface, the material transitioning from brushed aluminium
+      to warm oak to soft woven fabric along its length,
+      razor-thin depth of field, tiny specular highlights travelling across the grain
+    motion: >-
+      slow lateral dolly along the surface as the material morphs continuously beneath the lens
+    motionPreset: Dolly Right
+    duration: 4
+    model: dop-standard
+    seed: 203
+
+  - id: s4-he-sits
+    cast: [jin]
+    keyframe: >-
+      a man lowering himself into the chair at the centre of the white void,
+      shot from a low three-quarter angle, his weight just beginning to settle,
+      crisp contact shadow spreading beneath the chair, full body in frame
+    motion: >-
+      camera rises smoothly from low angle to eye level as he settles back and exhales
+    motionPreset: Crane Up
+    duration: 5
+    model: dop-standard
+    seed: 204
+
+  - id: s5-room-responds
+    cast: [jin]
+    keyframe: >-
+      the same man seated, perfectly still, as the white void behind him blooms into
+      a vast sunlit architectural interior with floor-to-ceiling glass,
+      the transition rippling outward from the chair like a wave
+    motion: >-
+      the environment expands outward around him while he stays locked in frame, camera slowly pulling back
+    motionPreset: Dolly Out
+    duration: 6
+    model: dop-standard
+    seed: 205
+
+  - id: s6-hero
+    cast: []
+    keyframe: >-
+      the chair alone, centred, in the finished sunlit interior,
+      long afternoon shadow stretching across a polished concrete floor,
+      dust motes drifting through the light, deep negative space above
+    motion: >-
+      almost static hold with a very slow push in, dust drifting, shadow creeping imperceptibly
+    motionPreset: Slow Zoom In
+    duration: 5
+    model: dop-standard
+    seed: 206

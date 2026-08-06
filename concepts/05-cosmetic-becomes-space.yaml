@@ -1,0 +1,106 @@
+id: cosmetic-becomes-space
+title: "A cosmetic that unfolds into a room you can walk into"
+
+lookbook: >-
+  luxury beauty campaign aesthetic, glossy wet textures and soft diffused key light,
+  blush pink, pearl white and warm gold palette, macro-to-architectural scale transitions,
+  subsurface scattering, high-end retouched finish, photorealistic,
+  no text, no logos
+
+caption:
+  hook: "화장품 하나가 방이 된다면 어떤 모습일까요."
+  body: >-
+    크림의 표면이 벽이 되고, 질감이 건축이 되고, 결국 걸어 들어갈 수 있는 공간이 됩니다.
+    스케일만 바꿨을 뿐인데 완전히 다른 세계가 됩니다.
+  cta: "다음은 어떤 제품을 공간으로 만들어볼까요?"
+hashtags:
+  - 화장품
+  - AI영상
+  - 뷰티
+  - 광고영상
+  - cosmetics
+  - beauty
+  - higgsfield
+  - surreal
+  - 브랜드필름
+  - AI광고
+
+music: assets/music/soft-ethereal.mp3
+musicVolume: 0.75
+
+shots:
+  - id: s1-the-jar
+    cast: []
+    keyframe: >-
+      a pearl-white cosmetic jar on a pale marble surface, soft diffused light from above,
+      one perfect swirl of cream on the surface catching a gentle highlight,
+      blush pink shadows, generous negative space
+    motion: >-
+      extremely slow push in toward the surface of the cream, the highlight sliding across it
+    motionPreset: Slow Zoom In
+    duration: 4
+    model: dop-standard
+    seed: 501
+
+  - id: s2-into-the-surface
+    cast: []
+    keyframe: >-
+      extreme macro inside the cream itself, the surface now reading as a vast soft white
+      landscape of peaks and valleys, light scattering beneath the surface,
+      scale completely ambiguous
+    motion: >-
+      camera flies forward across the cream landscape, the texture growing architectural as it passes
+    motionPreset: Dolly In
+    duration: 5
+    model: dop-standard
+    seed: 502
+
+  - id: s3-becomes-architecture
+    cast: []
+    keyframe: >-
+      the cream texture resolving into a real interior, soft white curved walls and
+      pearlescent floors, warm gold light spilling from a hidden source,
+      the geometry still faintly organic as though it were poured rather than built
+    motion: >-
+      the walls settle and harden into architecture around the camera as it continues forward
+    duration: 5
+    model: dop-standard
+    seed: 503
+
+  - id: s4-she-walks-in
+    cast: [ara]
+    keyframe: >-
+      a woman walking into the centre of the pearl-white curved room, glossy floor reflecting her,
+      warm gold light from above catching her hair and shoulders,
+      the space vast and soft around her, full body
+    motion: >-
+      camera tracks backward ahead of her as she walks forward into the room, her reflection moving beneath
+    motionPreset: Dolly Out
+    duration: 6
+    model: dop-standard
+    seed: 504
+
+  - id: s5-the-touch
+    cast: [ara]
+    keyframe: >-
+      close-up of the same woman reaching out to touch the curved wall,
+      the wall surface rippling like cream where her fingers meet it,
+      soft light on her face, shallow focus
+    motion: >-
+      ripples spread outward across the entire wall from her fingertips, camera holding close and still
+    duration: 5
+    model: dop-standard
+    seed: 505
+
+  - id: s6-collapse-back
+    cast: []
+    keyframe: >-
+      the pearl-white room folding and collapsing inward at speed, walls curling back
+      into a single swirl of cream, gold light compressing to a point
+    motion: >-
+      rapid pull back as the entire space collapses down into the cosmetic jar on the marble surface,
+      settling into the opening shot
+    motionPreset: Crash Zoom Out
+    duration: 5
+    model: dop-standard
+    seed: 506

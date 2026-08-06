@@ -1,0 +1,18 @@
+node_modules/
+dist/
+
+# Credentials — never commit.
+.env
+.env.local
+
+# Generated footage and run checkpoints. These get large fast.
+out/
+
+# Written by `hixfield cast add`; contains your trained Soul ID references.
+cast/cast.json
+
+# Music beds are usually licensed material — keep them out of the repo.
+assets/music/*
+!assets/music/.gitkeep
+
+.DS_Store

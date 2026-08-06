@@ -1,0 +1,108 @@
+id: shoe-factory-surreal
+title: "The surreal factory where a shoe is grown, not made"
+
+lookbook: >-
+  surreal industrial dreamscape, volumetric god rays through hanging dust and steam,
+  scale-distorting wide-angle architecture, liquid and organic materials meeting precision machinery,
+  desaturated steel palette punctuated by one glowing warm accent,
+  photorealistic textures, cinematic, no text, no logos
+
+caption:
+  hook: "신발은 만들어지는 게 아니라 자라난다면?"
+  body: >-
+    실이 공중에서 스스로 짜이고, 액체가 밑창이 되고, 완성된 신발이 걸어 나옵니다.
+    존재하지 않는 공장을 전부 AI로 지었습니다.
+  cta: "이런 초현실 공장, 다음엔 어떤 제품으로 만들어볼까요?"
+hashtags:
+  - AI영상
+  - 신발
+  - 초현실
+  - sneakers
+  - surreal
+  - higgsfield
+  - 제품영상
+  - 3d
+  - 상상력
+  - AI아트
+
+music: assets/music/industrial-swell.mp3
+musicVolume: 0.85
+
+shots:
+  - id: s1-the-hall
+    cast: []
+    keyframe: >-
+      an impossibly vast dark factory hall receding into fog, enormous shafts of light
+      falling from unseen skylights far above, suspended machinery hanging in rows,
+      a single small glowing workstation at the very centre, extreme sense of scale
+    motion: >-
+      slow majestic push forward down the centre of the hall toward the distant glow,
+      dust drifting through the light shafts
+    motionPreset: Dolly In
+    duration: 5
+    model: dop-standard
+    seed: 401
+
+  - id: s2-thread-weaves
+    cast: []
+    keyframe: >-
+      thousands of luminous threads suspended in mid-air, weaving themselves into the upper
+      of a sneaker with no machine touching them, held in a beam of warm light,
+      the weave half-complete and glowing at the working edge
+    motion: >-
+      the threads continue weaving upward in fast fluid motion, camera slowly orbiting the forming shoe
+    motionPreset: Arc Left
+    duration: 5
+    model: dop-standard
+    seed: 402
+
+  - id: s3-liquid-sole
+    cast: []
+    keyframe: >-
+      a pool of thick white liquid rising upward against gravity in a column,
+      forming itself into a sneaker sole mid-air, surface tension rippling across it,
+      hard side light raking the wet surface, dark industrial background
+    motion: >-
+      the liquid climbs and solidifies into a finished sole, ripples settling, camera tracking upward with it
+    motionPreset: Crane Up
+    duration: 5
+    model: dop-standard
+    seed: 403
+
+  - id: s4-inspection
+    cast: [jin]
+    keyframe: >-
+      a man standing on a steel walkway high above the factory floor, backlit by an enormous
+      light shaft, looking down at the work below, silhouetted with a warm rim light,
+      the vast machinery stretching away beneath him, full body
+    motion: >-
+      camera cranes down and past him, revealing the immense scale of the floor below as he watches
+    motionPreset: Crane Down
+    duration: 5
+    model: dop-standard
+    seed: 404
+
+  - id: s5-it-walks
+    cast: []
+    keyframe: >-
+      the finished sneaker standing alone on a wet steel platform in a pool of hard light,
+      steam curling around it, laces settling into place on their own,
+      deep black surroundings, single glowing warm accent
+    motion: >-
+      the laces tighten themselves and the shoe takes one step forward on its own, camera holding low and close
+    duration: 5
+    model: dop-standard
+    seed: 405
+
+  - id: s6-she-receives
+    cast: [ara]
+    keyframe: >-
+      a woman standing at the factory's open loading door, daylight flooding in behind her
+      and blowing out the background, the finished sneaker in her hands,
+      her face lit softly by the bounce, full body, the dark hall behind her
+    motion: >-
+      camera pushes slowly toward her as she looks up from the shoe into lens, daylight blooming
+    motionPreset: Slow Zoom In
+    duration: 5
+    model: dop-standard
+    seed: 406
