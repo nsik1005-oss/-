@@ -4,9 +4,9 @@ import path from 'node:path';
 import { logger } from './logger.ts';
 
 /**
- * Instagram's Reels encoder is strict and fails silently on odd inputs, so every
- * clip is re-encoded to one uniform spec before concatenation. Matching these
- * exactly is what keeps `media_publish` from erroring out with a bare code 24.
+ * Every clip is re-encoded to one uniform spec before concatenation, both so the
+ * concat demuxer has a consistent stream layout to work with and so the result
+ * drops straight into Reels, TikTok or Shorts without being re-processed.
  */
 export const REEL_SPEC = {
   width: 1080,

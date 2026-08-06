@@ -4,6 +4,11 @@ import type { Concept } from './concept.ts';
 const MAX_CAPTION_CHARS = 2200;
 const MAX_HASHTAGS = 30;
 
+/**
+ * Builds the caption text written beside the finished video. Nothing posts it;
+ * the limits are respected so what you paste by hand is what actually survives.
+ * Returns an empty string when a concept defines no caption at all.
+ */
 export function buildCaption(concept: Concept): string {
   const { hook, body, cta } = concept.caption;
 
@@ -13,8 +18,9 @@ export function buildCaption(concept: Concept): string {
     .slice(0, MAX_HASHTAGS);
 
   const blocks = [hook, body, cta, tags.join(' ')].map((s) => s.trim()).filter(Boolean);
-  const caption = blocks.join('\n\n');
+  if (blocks.length === 0) return '';
 
+  const caption = blocks.join('\n\n');
   if (caption.length <= MAX_CAPTION_CHARS) return caption;
 
   // Trim the body rather than the hashtags: reach depends on the tags surviving.
@@ -22,8 +28,4 @@ export function buildCaption(concept: Concept): string {
   const room = MAX_CAPTION_CHARS - fixed.length - 4;
   if (room <= 0) return fixed.slice(0, MAX_CAPTION_CHARS);
   return [hook, `${body.slice(0, room).trimEnd()}…`, cta, tags.join(' ')].filter(Boolean).join('\n\n');
-}
-
-export function countHashtags(concept: Concept): number {
-  return Math.min(concept.hashtags.length, MAX_HASHTAGS);
 }

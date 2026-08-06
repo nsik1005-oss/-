@@ -3,9 +3,9 @@ import path from 'node:path';
 
 /**
  * Generation is the expensive, slow part of a run. Every completed shot is
- * checkpointed here so a failure in a later step — a bad music path, an expired
- * Instagram token — can be fixed and resumed without paying to regenerate
- * footage that already exists.
+ * checkpointed here so a failure in a later step — a bad music path, a missing
+ * codec — can be fixed and resumed without paying to regenerate footage that
+ * already exists.
  */
 export interface ShotArtifacts {
   keyframeUrl?: string;
@@ -19,8 +19,6 @@ export interface RunState {
   startedAt: string;
   shots: Record<string, ShotArtifacts>;
   finalCut?: string;
-  hostedUrl?: string;
-  publishedMediaId?: string;
 }
 
 export class RunStore {

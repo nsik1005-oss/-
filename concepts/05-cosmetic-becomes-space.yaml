@@ -30,7 +30,6 @@ musicVolume: 0.75
 
 shots:
   - id: s1-the-jar
-    cast: []
     keyframe: >-
       a pearl-white cosmetic jar on a pale marble surface, soft diffused light from above,
       one perfect swirl of cream on the surface catching a gentle highlight,
@@ -43,7 +42,6 @@ shots:
     seed: 501
 
   - id: s2-into-the-surface
-    cast: []
     keyframe: >-
       extreme macro inside the cream itself, the surface now reading as a vast soft white
       landscape of peaks and valleys, light scattering beneath the surface,
@@ -56,7 +54,6 @@ shots:
     seed: 502
 
   - id: s3-becomes-architecture
-    cast: []
     keyframe: >-
       the cream texture resolving into a real interior, soft white curved walls and
       pearlescent floors, warm gold light spilling from a hidden source,
@@ -68,9 +65,9 @@ shots:
     seed: 503
 
   - id: s4-she-walks-in
-    cast: [ara]
     keyframe: >-
-      a woman walking into the centre of the pearl-white curved room, glossy floor reflecting her,
+      a woman in her late twenties with long dark wavy hair, wearing soft ivory tailoring,
+      walking into the centre of the pearl-white curved room, glossy floor reflecting her,
       warm gold light from above catching her hair and shoulders,
       the space vast and soft around her, full body
     motion: >-
@@ -81,9 +78,9 @@ shots:
     seed: 504
 
   - id: s5-the-touch
-    cast: [ara]
     keyframe: >-
-      close-up of the same woman reaching out to touch the curved wall,
+      close-up of a woman with long dark wavy hair in soft ivory tailoring,
+      reaching out to touch the curved wall,
       the wall surface rippling like cream where her fingers meet it,
       soft light on her face, shallow focus
     motion: >-
@@ -93,7 +90,6 @@ shots:
     seed: 505
 
   - id: s6-collapse-back
-    cast: []
     keyframe: >-
       the pearl-white room folding and collapsing inward at speed, walls curling back
       into a single swirl of cream, gold light compressing to a point

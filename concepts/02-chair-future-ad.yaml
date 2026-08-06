@@ -30,7 +30,6 @@ musicVolume: 0.75
 
 shots:
   - id: s1-exploded
-    cast: []
     keyframe: >-
       a minimalist chair suspended mid-air in an exploded view, every component separated
       and hovering in perfect alignment against a seamless white void,
@@ -43,7 +42,6 @@ shots:
     seed: 201
 
   - id: s2-assembly
-    cast: []
     keyframe: >-
       the same chair components in the instant of self-assembly, parts rushing inward
       with faint motion trails, one leg already locked into place,
@@ -55,7 +53,6 @@ shots:
     seed: 202
 
   - id: s3-materials
-    cast: []
     keyframe: >-
       extreme macro across the chair's surface, the material transitioning from brushed aluminium
       to warm oak to soft woven fabric along its length,
@@ -68,9 +65,9 @@ shots:
     seed: 203
 
   - id: s4-he-sits
-    cast: [jin]
     keyframe: >-
-      a man lowering himself into the chair at the centre of the white void,
+      a man in his late twenties with tousled black hair, wearing a taupe jacket and black trousers,
+      lowering himself into the chair at the centre of the white void,
       shot from a low three-quarter angle, his weight just beginning to settle,
       crisp contact shadow spreading beneath the chair, full body in frame
     motion: >-
@@ -81,9 +78,9 @@ shots:
     seed: 204
 
   - id: s5-room-responds
-    cast: [jin]
     keyframe: >-
-      the same man seated, perfectly still, as the white void behind him blooms into
+      a man in his late twenties with tousled black hair in a taupe jacket, seated in the chair,
+      perfectly still, as the white void behind him blooms into
       a vast sunlit architectural interior with floor-to-ceiling glass,
       the transition rippling outward from the chair like a wave
     motion: >-
@@ -94,7 +91,6 @@ shots:
     seed: 205
 
   - id: s6-hero
-    cast: []
     keyframe: >-
       the chair alone, centred, in the finished sunlit interior,
       long afternoon shadow stretching across a polished concrete floor,

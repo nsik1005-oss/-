@@ -1,7 +1,6 @@
 import path from 'node:path';
-import { access } from 'node:fs/promises';
-import { loadConcept, totalDuration, type Concept } from './concept.ts';
-import { loadCast, resolveShotCast, warnOnWeakConsistency, type CastMember } from './cast.ts';
+import { access, writeFile } from 'node:fs/promises';
+import { loadConcept, totalDuration, REEL_MIN_SECONDS, REEL_MAX_SECONDS, type Concept } from './concept.ts';
 import { generateKeyframe, generateClip, motionResolver, closeClients } from './higgsfield.ts';
 import {
   assertFfmpegAvailable,
@@ -11,46 +10,26 @@ import {
   addMusic,
   reportFinalCut,
 } from './ffmpeg.ts';
-import { publishToPublicUrl, verifyPubliclyReachable } from './hosting.ts';
-import {
-  createReelContainer,
-  waitForContainer,
-  publishContainer,
-  checkPublishingQuota,
-  permalinkFor,
-} from './instagram.ts';
 import { buildCaption } from './caption.ts';
 import { RunStore, newRunId } from './state.ts';
 import { logger } from './logger.ts';
 
 export interface MakeOptions {
   concept: string;
-  /** Generate and assemble, but stop before touching Instagram. */
-  dryRun: boolean;
-  /** Skip generation entirely and only validate the concept and cast. */
+  /** Validate the concept only — generates nothing and costs nothing. */
   planOnly: boolean;
   /** Ignore checkpoints and regenerate every shot. */
   fresh: boolean;
   /** Reuse a previous run directory instead of starting a new one. */
   runId?: string;
-  shareToFeed: boolean;
 }
 
 export async function make(options: MakeOptions): Promise<void> {
   const concept = await loadConcept(options.concept);
-  const roster = await loadCast();
-
-  // Resolve the whole cast up front. A typo in shot 6 should fail in the first
-  // second of the run, not after five paid generations.
-  const shotCast = new Map<string, CastMember[]>();
-  for (const shot of concept.shots) {
-    shotCast.set(shot.id, resolveShotCast(shot.cast, roster));
-  }
-  const involved = [...new Set([...shotCast.values()].flat())];
-  warnOnWeakConsistency(involved);
-
   const caption = buildCaption(concept);
-  printPlan(concept, shotCast, caption);
+
+  printPlan(concept, caption);
+  warnOnLength(concept);
 
   // A missing music bed is fatal for a real run but shouldn't block validation —
   // people write concepts before they have picked a track.
@@ -70,18 +49,12 @@ export async function make(options: MakeOptions): Promise<void> {
     );
   }
 
-  logger.plan(options.dryRun ? 4 : 7);
+  logger.plan(3);
 
   logger.step('Checking local tooling');
   const { ffmpeg } = await assertFfmpegAvailable();
   logger.detail(ffmpeg);
   logger.success('ffmpeg and ffprobe are available');
-
-  // Fail on Instagram problems before spending money on generation.
-  if (!options.dryRun) {
-    const quota = await checkPublishingQuota();
-    logger.detail(`Instagram publishing quota: ${quota.used}/${quota.cap} used in the last 24h`);
-  }
 
   const store = await RunStore.open(concept.id, options.runId ?? newRunId(), options.fresh);
   logger.detail(`run directory: ${path.relative(process.cwd(), store.dir)}`);
@@ -100,7 +73,7 @@ export async function make(options: MakeOptions): Promise<void> {
         logger.detail(`${label}: reusing checkpointed keyframe`);
       } else {
         logger.info(`${label}: keyframe…`);
-        keyframeUrl = await generateKeyframe(shot, shotCast.get(shot.id)!, concept.lookbook);
+        keyframeUrl = await generateKeyframe(shot, concept.lookbook);
         await store.recordShot(shot.id, { keyframeUrl });
       }
 
@@ -134,41 +107,35 @@ export async function make(options: MakeOptions): Promise<void> {
       finalCut = scored;
       logger.success('music bed mixed in');
     } else {
-      logger.warn('No music in this concept — the Reel will be silent.');
+      logger.warn('No music in this concept — the cut will be silent.');
     }
+
     await store.record({ finalCut });
     await reportFinalCut(finalCut);
-    logger.success(`cut saved to ${path.relative(process.cwd(), finalCut)}`);
 
-    if (options.dryRun) {
-      logger.step('Stopping before publish (--dry-run)');
-      logger.info('Review the file above, then publish this exact run with:');
-      logger.detail(`  npm run make -- --concept ${concept.id} --run-id ${path.basename(store.dir)}`);
-      return;
+    // A caption sidecar so a hand-upload doesn't mean rewriting the copy.
+    let captionFile: string | undefined;
+    if (caption) {
+      captionFile = store.pathTo('caption.txt');
+      await writeFile(captionFile, `${caption}\n`, 'utf8');
     }
 
-    logger.step('Hosting the video at a public URL');
-    const hostedUrl = await publishToPublicUrl(finalCut, `reels/${concept.id}`);
-    await verifyPubliclyReachable(hostedUrl);
-    await store.record({ hostedUrl });
-    logger.success('video is publicly reachable');
-
-    logger.step('Creating the Instagram container');
-    const containerId = await createReelContainer({
-      videoUrl: hostedUrl,
-      caption,
-      shareToFeed: options.shareToFeed,
-    });
-    await waitForContainer(containerId);
-    logger.success('Instagram finished transcoding');
-
-    logger.step('Publishing');
-    const mediaId = await publishContainer(containerId);
-    await store.record({ publishedMediaId: mediaId });
-    logger.success(`published as media ${mediaId}`);
-    logger.link('→', permalinkFor(mediaId));
+    logger.info('');
+    logger.success('Done.');
+    logger.link('video  ', path.relative(process.cwd(), finalCut));
+    if (captionFile) logger.link('caption', path.relative(process.cwd(), captionFile));
   } finally {
     closeClients();
+  }
+}
+
+function warnOnLength(concept: Concept): void {
+  const total = totalDuration(concept);
+  if (total < REEL_MIN_SECONDS || total > REEL_MAX_SECONDS) {
+    logger.warn(
+      `Total length is ${total}s. Instagram only surfaces ${REEL_MIN_SECONDS}-${REEL_MAX_SECONDS}s videos ` +
+        `in the Reels tab, so this one would post as a regular video.`,
+    );
   }
 }
 
@@ -181,15 +148,16 @@ async function fileExists(file: string): Promise<boolean> {
   }
 }
 
-function printPlan(concept: Concept, shotCast: Map<string, CastMember[]>, caption: string): void {
+function printPlan(concept: Concept, caption: string): void {
   logger.info('');
   logger.info(`${concept.title}  (${concept.id})`);
   logger.detail(`${concept.shots.length} shots · ${totalDuration(concept)}s · 1080x1920`);
   for (const [i, shot] of concept.shots.entries()) {
-    const names = shotCast.get(shot.id)!.map((m) => m.name).join(' + ') || 'product only';
-    logger.detail(`  ${i + 1}. ${shot.id} — ${shot.duration}s — ${names}`);
+    logger.detail(`  ${i + 1}. ${shot.id} — ${shot.duration}s — ${shot.model}`);
   }
-  logger.info('');
-  logger.detail('caption preview:');
-  for (const line of caption.split('\n')) logger.detail(`  ${line}`);
+  if (caption) {
+    logger.info('');
+    logger.detail('caption preview:');
+    for (const line of caption.split('\n')) logger.detail(`  ${line}`);
+  }
 }

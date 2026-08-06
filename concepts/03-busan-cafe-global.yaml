@@ -10,7 +10,7 @@ caption:
   hook: "부산의 작은 카페를 글로벌 브랜드 광고처럼 찍으면."
   body: >-
     바다, 계단, 오래된 골목. 바꾼 건 조명과 앵글, 그리고 편집 리듬뿐입니다.
-    같은 두 사람이 처음부터 끝까지 등장합니다.
+    전부 AI로 만들었습니다.
   cta: "당신의 동네도 이렇게 찍힐 수 있습니다. 어디를 찍어볼까요?"
 hashtags:
   - 부산
@@ -29,7 +29,6 @@ musicVolume: 0.8
 
 shots:
   - id: s1-establishing
-    cast: []
     keyframe: >-
       a weathered hillside street in Busan at golden hour, tiled rooftops stacked down toward
       the sea, a small corner cafe with a single warm-lit window,
@@ -42,7 +41,6 @@ shots:
     seed: 301
 
   - id: s2-the-pour
-    cast: []
     keyframe: >-
       extreme macro of a slow pour-over, dark coffee falling in a thin ribbon into a ceramic cup,
       steam curling upward through a hard shaft of low afternoon sun,
@@ -54,9 +52,9 @@ shots:
     seed: 302
 
   - id: s3-she-waits
-    cast: [ara]
     keyframe: >-
-      a woman seated alone at a window counter inside the cafe, hands around a warm cup,
+      a woman in her late twenties with long dark wavy hair, wearing a beige cropped blazer,
+      seated alone at a window counter inside the cafe, hands around a warm cup,
       looking out toward the sea, low golden sun raking across her face through the glass,
       dust and steam in the air, interior falling into shadow behind her
     motion: >-
@@ -67,9 +65,9 @@ shots:
     seed: 303
 
   - id: s4-he-arrives
-    cast: [jin]
     keyframe: >-
-      a man climbing a steep narrow staircase between old painted walls in Busan,
+      a man in his late twenties with tousled black hair in a taupe jacket,
+      climbing a steep narrow staircase between old painted walls in Busan,
       shot from above and behind, long shadows across the steps,
       a sliver of blue sea visible at the top of the stairs, full body
     motion: >-
@@ -80,9 +78,9 @@ shots:
     seed: 304
 
   - id: s5-together
-    cast: [ara, jin]
     keyframe: >-
-      the same woman and man sitting across a small outdoor cafe table on a rooftop terrace,
+      a woman with long dark wavy hair in a beige blazer and a man with tousled black hair
+      in a taupe jacket, sitting across a small outdoor cafe table on a rooftop terrace,
       mid-conversation and laughing, the harbour and hillside houses spread out behind them,
       golden backlight rimming both of them, two cups on the table
     motion: >-
@@ -93,7 +91,6 @@ shots:
     seed: 305
 
   - id: s6-closing
-    cast: []
     keyframe: >-
       the empty cafe terrace after they have gone, two used cups left on the table,
       the sun now low and orange over the water, long shadows across the tiles,

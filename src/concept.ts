@@ -5,19 +5,21 @@ import { z } from 'zod';
 
 export const CONCEPTS_DIR = path.resolve('concepts');
 
-/** Instagram only surfaces 5-90s videos in the Reels tab; shots are trimmed to hit that. */
+/**
+ * Nothing here is enforced by an API any more — the pipeline only writes a file.
+ * These bounds are kept as advice because a hand-uploaded Reel is still only
+ * surfaced in the Reels tab between 5 and 90 seconds.
+ */
 export const REEL_MIN_SECONDS = 5;
 export const REEL_MAX_SECONDS = 90;
 
 const shotSchema = z.object({
   id: z.string().min(1),
-  /** Character keys from cast.json who appear in this shot. Empty = product-only shot. */
-  cast: z.array(z.string()).default([]),
-  /** Prompt for the Soul still that seeds the clip. This is where look/wardrobe lives. */
+  /** Prompt for the Soul still that seeds the clip. Subject, wardrobe, lighting, lens. */
   keyframe: z.string().min(1),
-  /** Prompt for the DoP image-to-video pass. This is where camera and action live. */
+  /** Prompt for the DoP image-to-video pass. Camera movement and action. */
   motion: z.string().min(1),
-  /** Named motion preset resolved against `hixfield motions` output. */
+  /** Named motion preset resolved against `npm run motions` output. */
   motionPreset: z.string().optional(),
   motionStrength: z.number().min(0).max(1).default(1),
   /** Target clip length in seconds after trimming. */
@@ -33,11 +35,17 @@ const conceptSchema = z
     title: z.string().min(1),
     /** Shared style suffix appended to every keyframe prompt, for one coherent look. */
     lookbook: z.string().default(''),
-    caption: z.object({
-      hook: z.string().min(1),
-      body: z.string().default(''),
-      cta: z.string().default(''),
-    }),
+    /**
+     * Written to a caption.txt beside the video. Nothing posts it — it is there
+     * to copy and paste when uploading by hand.
+     */
+    caption: z
+      .object({
+        hook: z.string().default(''),
+        body: z.string().default(''),
+        cta: z.string().default(''),
+      })
+      .default({}),
     hashtags: z.array(z.string()).default([]),
     /** Path to a local audio file mixed under the finished cut. */
     music: z.string().optional(),
@@ -45,15 +53,6 @@ const conceptSchema = z
     shots: z.array(shotSchema).min(1, 'a concept needs at least one shot'),
   })
   .superRefine((concept, ctx) => {
-    const total = concept.shots.reduce((sum, s) => sum + s.duration, 0);
-    if (total < REEL_MIN_SECONDS || total > REEL_MAX_SECONDS) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message:
-          `shot durations total ${total}s; Instagram only shows ${REEL_MIN_SECONDS}-${REEL_MAX_SECONDS}s ` +
-          `videos in the Reels tab. Adjust shot durations.`,
-      });
-    }
     const ids = concept.shots.map((s) => s.id);
     const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
     if (dupes.length > 0) {
@@ -68,15 +67,16 @@ export type Shot = z.infer<typeof shotSchema>;
 export type Concept = z.infer<typeof conceptSchema>;
 
 export async function loadConcept(idOrPath: string): Promise<Concept> {
-  const file = idOrPath.endsWith('.yaml') || idOrPath.endsWith('.yml')
-    ? path.resolve(idOrPath)
-    : await resolveById(idOrPath);
+  const file =
+    idOrPath.endsWith('.yaml') || idOrPath.endsWith('.yml')
+      ? path.resolve(idOrPath)
+      : await resolveById(idOrPath);
 
   let raw: string;
   try {
     raw = await readFile(file, 'utf8');
   } catch {
-    throw new Error(`Concept not found: ${idOrPath}. Run \`hixfield concepts\` to list available ones.`);
+    throw new Error(`Concept not found: ${idOrPath}. Run \`npm run concepts\` to list available ones.`);
   }
 
   const parsed = conceptSchema.safeParse(YAML.parse(raw));
@@ -94,7 +94,7 @@ async function resolveById(id: string): Promise<string> {
   const match = entries.find(
     (f) => f === `${id}.yaml` || f === `${id}.yml` || f.replace(/\.ya?ml$/, '').endsWith(`-${id}`),
   );
-  if (!match) throw new Error(`Concept not found: ${id}. Run \`hixfield concepts\` to list available ones.`);
+  if (!match) throw new Error(`Concept not found: ${id}. Run \`npm run concepts\` to list available ones.`);
   return path.join(CONCEPTS_DIR, match);
 }
 

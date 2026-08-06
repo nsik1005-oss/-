@@ -30,7 +30,6 @@ musicVolume: 0.85
 
 shots:
   - id: s1-the-hall
-    cast: []
     keyframe: >-
       an impossibly vast dark factory hall receding into fog, enormous shafts of light
       falling from unseen skylights far above, suspended machinery hanging in rows,
@@ -44,7 +43,6 @@ shots:
     seed: 401
 
   - id: s2-thread-weaves
-    cast: []
     keyframe: >-
       thousands of luminous threads suspended in mid-air, weaving themselves into the upper
       of a sneaker with no machine touching them, held in a beam of warm light,
@@ -57,7 +55,6 @@ shots:
     seed: 402
 
   - id: s3-liquid-sole
-    cast: []
     keyframe: >-
       a pool of thick white liquid rising upward against gravity in a column,
       forming itself into a sneaker sole mid-air, surface tension rippling across it,
@@ -70,9 +67,9 @@ shots:
     seed: 403
 
   - id: s4-inspection
-    cast: [jin]
     keyframe: >-
-      a man standing on a steel walkway high above the factory floor, backlit by an enormous
+      a man in his late twenties with tousled black hair in a dark jacket,
+      standing on a steel walkway high above the factory floor, backlit by an enormous
       light shaft, looking down at the work below, silhouetted with a warm rim light,
       the vast machinery stretching away beneath him, full body
     motion: >-
@@ -83,7 +80,6 @@ shots:
     seed: 404
 
   - id: s5-it-walks
-    cast: []
     keyframe: >-
       the finished sneaker standing alone on a wet steel platform in a pool of hard light,
       steam curling around it, laces settling into place on their own,
@@ -95,9 +91,9 @@ shots:
     seed: 405
 
   - id: s6-she-receives
-    cast: [ara]
     keyframe: >-
-      a woman standing at the factory's open loading door, daylight flooding in behind her
+      a woman in her late twenties with long dark wavy hair in a beige jacket,
+      standing at the factory's open loading door, daylight flooding in behind her
       and blowing out the background, the finished sneaker in her hands,
       her face lit softly by the bounce, full body, the dark hall behind her
     motion: >-
