@@ -18,7 +18,8 @@
     "concepts": "node --experimental-strip-types src/cli.ts concepts",
     "motions": "node --experimental-strip-types src/cli.ts motions",
     "doctor": "node --experimental-strip-types src/cli.ts doctor",
-    "compose": "node --experimental-strip-types src/cards/compose.ts"
+    "compose": "node --experimental-strip-types src/cards/compose.ts",
+    "art": "node --experimental-strip-types --env-file-if-exists=.env src/art/generate.ts"
   },
   "dependencies": {
     "@higgsfield/client": "^0.2.0",

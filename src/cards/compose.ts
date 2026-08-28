@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import { parse } from 'yaml';
 import { readFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Composes an episode's cards. The image model never draws text — Korean comes
@@ -254,13 +255,16 @@ export async function contactSheet(episodeId: string, cards: string[]): Promise<
   return out;
 }
 
-const episodeId = process.argv[2];
-if (!episodeId) {
-  console.error('usage: compose <episode-id>');
-  process.exit(1);
-}
+// Guarded so importing CARD or Episode from here does not compose an episode.
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const episodeId = process.argv[2];
+  if (!episodeId) {
+    console.error('usage: compose <episode-id>');
+    process.exit(1);
+  }
 
-const cards = await composeEpisode(episodeId);
-const sheet = await contactSheet(episodeId, cards);
-console.log(`${cards.length} cards -> ${path.relative(process.cwd(), path.dirname(cards[0]!))}`);
-console.log(`sheet     -> ${path.relative(process.cwd(), sheet)}`);
+  const cards = await composeEpisode(episodeId);
+  const sheet = await contactSheet(episodeId, cards);
+  console.log(`${cards.length} cards -> ${path.relative(process.cwd(), path.dirname(cards[0]!))}`);
+  console.log(`sheet     -> ${path.relative(process.cwd(), sheet)}`);
+}
