@@ -148,3 +148,54 @@ IMAGE_MODEL=gpt-image-1
 SCRIPT_MODEL=            # 대본 생성용 모델
 COVER_FONT=assets/fonts/Pretendard-Bold.ttf
 ```
+
+---
+
+## 스타일 접미어 (확정)
+
+모든 `art` 프롬프트 뒤에 붙습니다. 이 문자열이 계정 그림체의 정의입니다.
+
+```
+thick bold black outlines, flat solid color fill, no gradients, no shading detail,
+warm off-white background, limited palette with a single accent color,
+simple geometric shapes, calm neutral facial expressions or figures seen from
+behind, clean empty space in the lower third of the frame,
+4:5 vertical composition, no text, no letters, no words anywhere in the image
+```
+
+세 군데가 의도적입니다.
+
+- **`clean empty space in the lower third`** — 글자가 앉을 자리를 그림 단계에서 미리
+  비워둡니다. 이걸 안 하면 조판할 때마다 그림의 중요한 부분을 가리게 됩니다
+- **`calm neutral facial expressions or figures seen from behind`** — 표정 절제 규칙.
+  AI 얼굴이 회차마다 어색해지는 문제도 같이 피해 갑니다
+- **`no text, no letters, no words`** — 세 번 반복합니다. 한 번으로는 자꾸 글자를 그립니다
+
+## 대본 프롬프트 규칙 (확정)
+
+`prompts/script.md`에 들어갈 고정 규칙입니다.
+
+**목소리**
+- 담담한 1인칭 과거형. "그날 나는 ~했다"
+- 문장 짧게. 한 카드에 두 문장을 넘기지 않습니다
+- 이모지 없음. 느낌표 없음
+- 감정 단어를 직접 쓰지 않습니다 — "슬펐다"가 아니라 슬픈 장면을 씁니다
+
+**카드 1 (훅)**
+- 15자 내외
+- 보편적 감정이 아니라 **구체적 상황 하나**를 집습니다
+- 읽는 사람이 특정 순간을 떠올려야 합니다
+
+**카드 9 (여운)**
+- 결론을 내지 않습니다
+- 교훈, 조언, 응원 금지
+
+**카드 10 (CTA)**
+- 사연 창구 + 팔로우. 고정 문구를 씁니다
+
+**금지 목록**
+- 교훈으로 마무리하기
+- "여러분은 어떠신가요", "공감되시나요"
+- 과장된 반전
+- 광고 같은 말투
+- 그림과 글이 같은 감정을 말하는 것 — 그림은 상황, 글은 감정
