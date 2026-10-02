@@ -25,13 +25,16 @@ const BAND = 430;
 const FADE = 120;
 
 export interface Card {
-  art: string;
+  art?: string;
+  /** Card news only: the small accent line above the body. */
+  label?: string;
   text: string;
 }
 
 export interface Episode {
   id: string;
   title: string;
+  kind?: 'cardnews' | 'illustrated';
   cards: Card[];
 }
 
@@ -109,6 +112,50 @@ function roleOf(index: number, total: number): Role {
   if (index === 0) return 'hook';
   if (index === total - 1) return 'cta';
   return 'body';
+}
+
+/**
+ * Card news is type the whole way down: no art to leave room for, so the body
+ * starts near the top and runs long. The accent label is what gives a feed of
+ * nine thumbnails its rhythm — it reads as a chapter number at a glance.
+ */
+function cardNews(card: Card, role: Role): Buffer {
+  const onAccent = role === 'cta';
+  const ground = onAccent ? ACCENT : PAPER;
+  const quiet = onAccent ? INK : ACCENT;
+
+  const base = role === 'hook' ? 70 : 52;
+  const { size, lines } = fit(card.text, base, 9);
+  const lineHeight = Math.round(size * 1.55);
+
+  const hasLabel = Boolean(card.label && role !== 'hook');
+  const top = hasLabel ? 420 : role === 'hook' ? 520 : 360;
+
+  const label = hasLabel
+    ? `<text x="${MARGIN}" y="${top - 86}" font-family="Pretendard" font-size="34" ` +
+      `font-weight="700" fill="${quiet}" letter-spacing="0.5">${esc(card.label!)}</text>`
+    : '';
+
+  const rule =
+    role === 'hook'
+      ? `<rect x="${MARGIN}" y="${top - 92}" width="112" height="9" fill="${ACCENT}"/>`
+      : '';
+
+  const body = lines
+    .map(
+      (line, i) =>
+        `<text x="${MARGIN}" y="${top + i * lineHeight}" font-family="Pretendard" ` +
+        `font-size="${size}" font-weight="${role === 'hook' ? 700 : 500}" fill="${INK}" ` +
+        `letter-spacing="-0.5">${esc(line)}</text>`,
+    )
+    .join('');
+
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.width}" height="${CARD.height}">
+  <rect width="${CARD.width}" height="${CARD.height}" fill="${ground}"/>
+  ${rule}${label}${body}
+  <text x="${MARGIN}" y="${CARD.height - 72}" font-family="Pretendard" font-size="24"
+        font-weight="600" fill="${quiet}" letter-spacing="0.5">${HANDLE}</text>
+</svg>`);
 }
 
 /**
@@ -205,13 +252,24 @@ export async function composeEpisode(episodeId: string): Promise<string[]> {
     const n = String(index + 1).padStart(2, '0');
     const artFile = path.resolve('out', episodeId, 'art', `${n}.png`);
 
+    const role = roleOf(index, episode.cards.length);
+
+    if (episode.kind === 'cardnews') {
+      const out = path.join(outDir, `${n}.jpg`);
+      await sharp(cardNews(card, role))
+        .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
+        .toFile(out);
+      written.push(out);
+      continue;
+    }
+
     const base = (await exists(artFile))
       ? sharp(artFile).resize(CARD.width, CARD.height, { fit: 'cover', position: 'top' })
-      : sharp(placeholderArt(card.art, index));
+      : sharp(placeholderArt(card.art ?? '', index));
 
     const out = path.join(outDir, `${n}.jpg`);
     await base
-      .composite([{ input: typeLayer(card.text, roleOf(index, episode.cards.length)) }])
+      .composite([{ input: typeLayer(card.text, role) }])
       .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
       .toFile(out);
 
